@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Menu | CraveHub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <a class="brand" href="/">Crave<span>Hub</span></a>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/menu.html">Menu</a>
+        <a href="/#deals">Special Deals</a>
+        <a href="/#about">About</a>
+        <a href="/track.html">Track Order</a>
+    </nav>
+    <div class="header-actions">
+        <button class="auth-button" id="authButton" onclick="openAuth()">Login / Signup</button>
+        <button class="auth-button hidden" id="logoutButton" onclick="logout()">Logout</button>
+        <button class="cart-button" id="cartButton" onclick="openCart()">Cart <span id="cartCount">0</span></button>
+    </div>
+</header>
+
+<main class="menu-section">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">EXPLORE OUR FOOD</p>
+            <h2>Our Full Menu</h2>
+            <p>Choose your favourite food and add it to your cart.</p>
+        </div>
+    </div>
+
+    <div class="menu-tools">
+        <input type="search" id="searchInput" placeholder="Search food...">
+        <div class="filters">
+            <button class="filter active" data-category="all">All</button>
+            <button class="filter" data-category="burgers">Burgers</button>
+            <button class="filter" data-category="pizza">Pizza</button>
+            <button class="filter" data-category="sides">Sides</button>
+            <button class="filter" data-category="drinks">Drinks</button>
+        </div>
+    </div>
+
+    <div class="food-grid" id="foodGrid">
+        <p>Loading menu...</p>
+    </div>
+</main>
+
+<div class="overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+<aside class="cart-panel" id="cartPanel">
+    <div class="panel-heading">
+        <h2>Your Cart</h2>
+        <button class="close" onclick="closeCart()">×</button>
+    </div>
+    <div class="cart-items" id="cartItems">Your cart is empty.</div>
+    <div class="cart-total">
+        <p>Subtotal: <strong id="cartSubtotal">Rs. 0.00</strong></p>
+        <p>Deal Discount: <strong id="cartDiscount">Rs. 0.00</strong></p>
+        <h3>Total: <span id="cartTotal">Rs. 0.00</span></h3>
+        <button class="primary-btn full" onclick="openCheckout()">Proceed to Checkout</button>
+    </div>
+</aside>
+
+<div class="modal" id="authModal">
+    <div class="modal-box">
+        <button class="close modal-close" onclick="closeAuth()">×</button>
+        <h2 id="authTitle">Login to CraveHub</h2>
+        <div class="auth-tabs">
+            <button class="tab active" id="loginTab" onclick="showLogin()">Login</button>
+            <button class="tab" id="signupTab" onclick="showSignup()">Sign Up</button>
+        </div>
+
+        <form id="loginForm">
+            <label>Email<input type="email" id="loginEmail" required></label>
+            <label>Password<input type="password" id="loginPassword" required></label>
+            <p class="message" id="loginMessage"></p>
+            <button class="primary-btn full" type="submit">Login</button>
+        </form>
+
+        <form id="signupForm" class="hidden">
+            <label>Full Name<input type="text" id="signupName" required></label>
+            <label>Email<input type="email" id="signupEmail" required></label>
+            <label>Phone<input type="tel" id="signupPhone"></label>
+            <label>Password<input type="password" id="signupPassword" minlength="6" required></label>
+            <p class="message" id="signupMessage"></p>
+            <button class="primary-btn full" type="submit">Create Account</button>
+        </form>
+    </div>
+</div>
+
+<div class="modal" id="checkoutModal">
+    <div class="modal-box">
+        <button class="close modal-close" onclick="closeCheckout()">×</button>
+        <h2>Complete Your Order</h2>
+        <form id="checkoutForm">
+            <label>Customer Name<input type="text" id="customerName" required></label>
+            <label>Phone Number<input type="tel" id="phone" required></label>
+            <label>Order Type
+                <select id="orderType">
+                    <option value="Delivery">Home Delivery</option>
+                    <option value="Pickup">Pickup</option>
+                </select>
+            </label>
+            <div id="addressBox">
+                <label>Delivery Address<textarea id="address" required></textarea></label>
+            </div>
+            <div id="pickupNote" class="pickup-note hidden">Please collect your order from the restaurant.</div>
+            <label>Payment Method
+                <select id="paymentMethod">
+                    <option value="Cash on Delivery">Cash on Delivery</option>
+                    <option value="Cash on Pickup">Cash on Pickup</option>
+                    <option value="JazzCash">JazzCash</option>
+                    <option value="Easypaisa">Easypaisa</option>
+                </select>
+            </label>
+            <p class="message" id="checkoutMessage"></p>
+            <button class="primary-btn full" type="submit">Place Order</button>
+        </form>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

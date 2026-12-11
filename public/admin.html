@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CraveHub Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <a class="brand" href="/">Crave<span>Hub</span> Admin</a>
+
+    <div>
+        <a href="/">Back to Website</a>
+        <button class="primary-btn" onclick="adminLogout()">
+            Logout
+        </button>
+    </div>
+</header>
+
+<main class="menu-section">
+
+    <p class="eyebrow">ADMINISTRATION</p>
+    <h1>Admin Dashboard</h1>
+    <p class="admin-intro">
+        Monitor sales, payments and customer orders.
+    </p>
+
+    <div class="admin-stats" id="adminStats">
+
+        <div class="admin-stat">
+            <span>Total Orders</span>
+            <strong id="totalOrders">0</strong>
+        </div>
+
+        <div class="admin-stat">
+            <span>Today's Orders</span>
+            <strong id="todayOrders">0</strong>
+        </div>
+
+        <div class="admin-stat">
+            <span>Today's Sales</span>
+            <strong id="todaySales">Rs. 0</strong>
+        </div>
+
+        <div class="admin-stat">
+            <span>Collected Today</span>
+            <strong id="collectedToday">Rs. 0</strong>
+        </div>
+
+        <div class="admin-stat">
+            <span>Pending Payments</span>
+            <strong id="pendingPayments">Rs. 0</strong>
+        </div>
+
+        <div class="admin-stat">
+            <span>Delivery Orders</span>
+            <strong id="deliveryOrders">0</strong>
+        </div>
+
+        <div class="admin-stat">
+            <span>Pickup Orders</span>
+            <strong id="pickupOrders">0</strong>
+        </div>
+
+    </div>
+
+    <section class="admin-section">
+
+        <div class="admin-section-heading">
+            <h2>Popular Products</h2>
+
+            <button class="primary-btn" onclick="loadDashboard()">
+                Refresh Dashboard
+            </button>
+        </div>
+
+        <div id="popularProducts" class="admin-report-list">
+            Loading...
+        </div>
+
+    </section>
+
+    <section class="admin-section">
+
+        <h2>Daily Revenue</h2>
+
+        <div id="dailyRevenue" class="admin-report-list">
+            Loading...
+        </div>
+
+    </section>
+
+    <section class="admin-section">
+
+        <h2>Customer Orders</h2>
+
+        <div id="adminOrders">
+            Loading orders...
+        </div>
+
+    </section>
+
+</main>
+
+<script src="admin.js"></script>
+
+</body>
+</html>

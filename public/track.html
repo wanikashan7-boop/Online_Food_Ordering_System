@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Your Order | CraveHub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <a class="brand" href="/">Crave<span>Hub</span></a>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/menu.html">Menu</a>
+        <a href="/track.html">Track Order</a>
+    </nav>
+</header>
+
+<main class="menu-section track-section">
+    <div class="track-box">
+        <p class="eyebrow">ORDER TRACKING</p>
+        <h2>Track Your Order</h2>
+        <p>Enter your Tracking ID and phone number to check your order status.</p>
+
+        <form id="trackForm">
+            <label>Tracking ID
+                <input type="text" id="trackingId" placeholder="CH-2026-000001" required>
+            </label>
+
+            <label>Phone Number
+                <input type="tel" id="trackingPhone" placeholder="Enter your order phone number" required>
+            </label>
+
+            <button class="primary-btn full" type="submit" id="trackButton">Track Order</button>
+        </form>
+
+        <p id="trackMessage" class="message"></p>
+        <div id="trackResult"></div>
+    </div>
+</main>
+
+<footer>
+    <p>© 2026 CraveHub. All Rights Reserved.</p>
+</footer>
+
+<script>
+const trackForm = document.getElementById("trackForm");
+const trackMessage = document.getElementById("trackMessage");
+const trackResult = document.getElementById("trackResult");
+const trackButton = document.getElementById("trackButton");
+
+function escapeText(value) {
+    return String(value ?? "").replace(/[&<>"']/g, ch => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    }[ch]));
+}
+
+trackForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    trackMessage.textContent = "Searching for your order...";
+    trackResult.innerHTML = "";
+    trackButton.disabled = true;
+
+    const trackingId = document.getElementById("trackingId").value.trim();
+    const phone = document.getElementById("trackingPhone").value.trim();
+
+    try {
+        const response = await fetch(
+            "/api/track-order/" + encodeURIComponent(trackingId) +
+            "?phone=" + encodeURIComponent(phone)
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || "Order not found.");
+        }
+
+        trackMessage.textContent = "";
+
+        trackResult.innerHTML = `
+            <div class="track-result">
+                <h3>Order Found</h3>
+                <p><strong>Tracking ID:</strong> ${escapeText(result.tracking_id)}</p>
+                <p><strong>Customer:</strong> ${escapeText(result.customer_name)}</p>
+                <p><strong>Order Type:</strong> ${escapeText(result.order_type)}</p>
+                <p><strong>Order Status:</strong> <span class="track-status">${escapeText(result.order_status)}</span></p>
+                <p><strong>Payment Method:</strong> ${escapeText(result.payment_method)}</p>
+                <p><strong>Payment Status:</strong> ${escapeText(result.payment_status)}</p>
+                <p><strong>Total Amount:</strong> Rs. ${Number(result.total_amount).toFixed(2)}</p>
+                <p><strong>Order Date:</strong> ${result.created_at ? new Date(result.created_at).toLocaleString() : "N/A"}</p>
+            </div>
+        `;
+    } catch (error) {
+        trackMessage.textContent = error.message;
+    } finally {
+        trackButton.disabled = false;
+    }
+});
+</script>
+
+</body>
+</html>
