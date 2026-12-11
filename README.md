@@ -1,33 +1,120 @@
-# CraveHub - Online Food Ordering System
 
-## Requirements
-- Node.js (LTS)
-- MySQL Server / MySQL Workbench
-- Web browser
+# Online Food Ordering System
 
-## Setup
-1. Create a database by running `database.sql` in MySQL Workbench.
-2. Open this project folder in VS Code.
-3. Run `npm install`.
-4. Copy `.env.example` to `.env` and set your MySQL username/password.
-5. Run `npm start`.
-6. Open http://localhost:3000
-7. Open http://localhost:3000/admin.html to view and update orders (demo only).
+## Project Introduction
 
-## Main features
-- Responsive food menu with categories and search
-- Add to cart, quantity controls and total calculation
-- Checkout and order placement
-- Customer registration/login API
-- Admin order listing and order status API
+The Online Food Ordering System is a web-based application developed to make food ordering easier and more convenient for customers.
 
-## API endpoints
-- GET `/api/products`
-- POST `/api/register`
-- POST `/api/login`
-- POST `/api/orders`
-- GET `/api/admin/orders`
-- PATCH `/api/admin/orders/:id`
+Customers can explore food items, view special deals, add products to their cart, place orders, and track their orders using a unique tracking ID.
 
-## Important project notes
-This is an academic starter implementation. The admin endpoints are not protected by an admin login, and the login endpoint is a demonstration rather than a complete authenticated session. Before public deployment, add authentication/authorization, input validation, rate limiting, CSRF protections where applicable, HTTPS, payment gateway integration and secure secrets management. Payment is not collected in this version; orders are stored as placed/pending.
+The system also provides an admin panel to manage food products and customer orders.
+
+## Technologies Used
+
+- HTML5
+- CSS3
+- JavaScript
+- Node.js
+- Express.js
+- Microsoft SQL Server
+- REST API
+
+## Main Features
+
+### Customer Features
+- Browse food categories.
+- View food items with images and prices.
+- Add products to shopping cart.
+- View special combo deals.
+- Apply discounted combo prices.
+- Select Delivery or Pickup.
+- Place food orders.
+- Receive a unique Order Tracking ID.
+- Track order status using the tracking ID.
+
+### Admin Features
+- Secure admin login.
+- Manage food products.
+- Manage customer orders.
+- View order information.
+- Update order status.
+
+## Project Structure
+
+```text
+Online_Food_Ordering_System/
+│
+├── public/
+│   ├── index.html
+│   ├── menu.html
+│   ├── track.html
+│   ├── css/
+│   ├── js/
+│   └── images/
+│
+├── server.js
+├── db.js
+├── package.json
+├── .gitignore
+└── README.md
+```
+
+*Note: Update this structure if your actual project contains additional files or folders.*
+
+## Installation
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/wanikashan7-boop/Online_Food_Ordering_System.git
+```
+
+### 2. Open Project Folder
+
+```bash
+cd Online_Food_Ordering_System
+```
+
+### 3. Install Dependencies
+
+```bash
+npm install
+```
+
+### 4. Configure Database
+
+- Install Microsoft SQL Server.
+- Create the required project database.
+- Configure database connection settings in db.js.
+- Configure your environment variables if required.
+- Make sure your database tables are created.
+
+### 5. Run the Project
+
+```bash
+node server.js
+```
+
+### 6. Open in Browser
+
+```text
+http://localhost:3000
+```
+
+## Database
+
+Database Management System: Microsoft SQL Server
+
+Database Name: OnlineFoodSystem
+
+## Author
+
+Kashan Fayyaz
+
+## GitHub Repository
+
+https://github.com/wanikashan7-boop/Online_Food_Ordering_System
+
+## License
+
+This project is developed for educational purposes.
